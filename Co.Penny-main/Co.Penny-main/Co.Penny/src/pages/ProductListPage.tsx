@@ -205,10 +205,9 @@ function ProductCard({ product }: { product: Product }) {
           <span className="text-sm text-neutral-500"> JMD/day</span>
         </div>
 
-        <motion.button
+        <Link
+          to="/checkin"
           disabled={isOutOfStock}
-          whileHover={!isOutOfStock ? { scale: 1.06 } : {}}
-          whileTap={!isOutOfStock ? { scale: 0.95 } : {}}
           className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition ${
             isOutOfStock
               ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
@@ -231,7 +230,7 @@ function ProductCard({ product }: { product: Product }) {
               d="M9 5l7 7-7 7"
             />
           </svg>
-        </motion.button>
+        </Link>
       </div>
     </motion.div>
   );
