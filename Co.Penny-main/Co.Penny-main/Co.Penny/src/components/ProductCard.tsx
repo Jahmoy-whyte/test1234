@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export interface Product {
   id: number;
@@ -16,6 +16,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const nav = useNavigate();
   const isOutOfStock = product.stock === 0;
 
   return (
@@ -28,7 +29,9 @@ export default function ProductCard({ product }: ProductCardProps) {
         />
         {isOutOfStock ? (
           <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/40">
-            <span className="text-lg font-semibold text-white">Out of stock</span>
+            <span className="text-lg font-semibold text-white">
+              Out of stock
+            </span>
           </div>
         ) : (
           <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-[#121212] px-3 py-1 text-xs font-medium text-[#FFD100]">
@@ -57,8 +60,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
           <span className="text-sm text-neutral-500"> JMD/day</span>
         </div>
-        <Link
-          to="/checkin"
+        <button
+          onClick={() => nav("/checkIn")}
           disabled={isOutOfStock}
           className={`flex items-center gap-1 rounded-full border px-4 py-2 text-sm font-medium transition ${
             isOutOfStock
@@ -80,7 +83,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               d="M9 5l7 7-7 7"
             />
           </svg>
-        </Link>
+        </button>
       </div>
     </div>
   );
