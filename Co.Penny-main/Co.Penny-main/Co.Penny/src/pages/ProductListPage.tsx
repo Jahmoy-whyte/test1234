@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
 import pc1 from "../assets/images/pc1.png";
 import pc2 from "../assets/images/pc2.png";
 import pc3 from "../assets/images/pc3.png";
+import { ProductCard } from "../components";
 
 const categories = ["Personal", "School", "Gaming", "Business"];
 
@@ -37,8 +38,6 @@ const fadeUp = {
     },
   },
 };
-
-
 
 const products: Product[] = [
   {
@@ -138,103 +137,6 @@ const products: Product[] = [
 ];
 
 // Product Card
-
-function ProductCard({ product }: { product: Product }) {
-  const isOutOfStock = product.stock === 0;
-
-  return (
-    <motion.div
-      variants={fadeUp}
-      className="rounded-2xl bg-white p-4 transition-shadow duration-300 hover:shadow-xl"
-    >
-      {/* Product Image */}
-
-      <div className="relative mb-4 flex h-48 items-center justify-center overflow-hidden rounded-xl bg-neutral-100">
-        <motion.img
-          src={product.image}
-          alt={product.name}
-          whileHover={{ scale: 1.08 }}
-          transition={{ duration: 0.4 }}
-          className="h-full w-full object-contain p-4"
-        />
-
-        {isOutOfStock ? (
-          <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/50">
-            <span className="text-base font-medium text-white">
-              Out of stock
-            </span>
-          </div>
-        ) : (
-          <span className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full bg-[#121212] px-3 py-1 text-xs font-medium text-[#FFD100]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#00873E]"></span>
-            In Stock ({product.stock})
-          </span>
-        )}
-      </div>
-
-      {/* Product Details */}
-
-      <h3 className="mb-1 text-base font-semibold text-neutral-900">
-        {product.name}
-      </h3>
-
-      <p className="mb-3 line-clamp-2 text-sm text-neutral-500">
-        {product.description}
-      </p>
-
-      {/* Specifications */}
-
-      <div className="mb-4 flex gap-2">
-        <span className="rounded bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600">
-          {product.ram}
-        </span>
-
-        <span className="rounded bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600">
-          {product.storage}
-        </span>
-      </div>
-
-      {/* Price and Rent Button */}
-
-      <div className="flex items-center justify-between">
-        <div>
-          <span className="text-lg font-bold text-neutral-900">
-            ${product.price.toLocaleString()}
-          </span>
-
-          <span className="text-sm text-neutral-500"> JMD/day</span>
-        </div>
-
-        <Link
-          to="/checkin"
-          disabled={isOutOfStock}
-          className={`flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition ${
-            isOutOfStock
-              ? "cursor-not-allowed bg-neutral-200 text-neutral-400"
-              : "bg-[#121212] text-white hover:bg-neutral-800"
-          }`}
-        >
-          Rent
-          <svg
-            className={`h-4 w-4 ${
-              isOutOfStock ? "text-neutral-400" : "text-amber-300"
-            }`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
-        </Link>
-      </div>
-    </motion.div>
-  );
-}
 
 // Main Product Page
 
