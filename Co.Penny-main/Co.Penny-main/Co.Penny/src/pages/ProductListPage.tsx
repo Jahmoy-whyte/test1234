@@ -272,7 +272,7 @@ export default function ProductListPage() {
         </motion.button>
       </motion.section>
 
-      {/* QUOTE SECTION */}
+      {/* QUOTE SECTION */} 
 
       <motion.section
         variants={fadeUp}
