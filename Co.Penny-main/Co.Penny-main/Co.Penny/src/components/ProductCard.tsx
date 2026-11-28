@@ -55,7 +55,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
           <span className="text-sm text-neutral-500"> JMD/day</span>
         </div>
-        <button
+        <Link
+          to="/checkin"
           disabled={isOutOfStock}
           className={`flex items-center gap-1 rounded-full border px-4 py-2 text-sm font-medium transition ${
             isOutOfStock
@@ -77,7 +78,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               d="M9 5l7 7-7 7"
             />
           </svg>
-        </button>
+        </Link>
       </div>
     </div>
   );
